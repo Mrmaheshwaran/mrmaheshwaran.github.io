@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maheshwaran K — Supply Chain & Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Rajdhani:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #030304;
+    --black2: #0a090e;
+    --gold: #c9973a;
+    --gold2: #f0c96a;
+    --gold3: #8a6420;
+    --violet: #7c3aed;
+    --violet2: #a855f7;
+    --violet3: #4c1d95;
+    --white: #f5f0e8;
+    --white-dim: rgba(245,240,232,0.55);
+    --border: rgba(201,151,58,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN OVERLAY ─────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9990; opacity: 0.4;
+  }
+
+  /* ─── GOLD TEXT GRADIENT ─────────────────────────── */
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold3) 0%, var(--gold) 35%, var(--gold2) 55%, var(--gold) 75%, var(--gold3) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 4s linear infinite;
+  }
+  @keyframes goldShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .violet-text {
+    background: linear-gradient(135deg, var(--violet3), var(--violet), var(--violet2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── NAVBAR ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(3,3,4,0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 3rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white-dim); text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black);
+    background: linear-gradient(135deg, var(--gold3), var(--gold2));
+    padding: 0.55rem 1.5rem; border-radius: 2px;
+    text-decoration: none; font-weight: 600;
+    transition: opacity 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ─── HERO ───────────────────────────────────────── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 0 8vw;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(124,58,237,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,151,58,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #030304 0%, #06050c 50%, #030304 100%);
+    z-index: 0;
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(201,151,58,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,151,58,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: rgba(124,58,237,0.15);
+    top: -100px; right: -100px;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 350px; height: 350px;
+    background: rgba(201,151,58,0.1);
+    bottom: 50px; left: -50px;
+    animation: orbFloat 10s ease-in-out infinite reverse;
+  }
+  @keyframes orbFloat {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(30px, -40px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-name span { display: block; }
+  .hero-name .last { font-weight: 600; font-style: italic; }
+
+  .hero-tagline {
+    margin-top: 2.5rem;
+    font-size: 0.9rem; letter-spacing: 0.12em;
+    color: var(--white-dim); line-height: 1.8;
+    max-width: 520px;
+    opacity: 0; animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  .hero-kpis {
+    display: flex; gap: 4rem; margin-top: 4rem;
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+  .kpi-item {}
+  .kpi-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem; font-weight: 600; line-height: 1;
+    display: block;
+  }
+  .kpi-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white-dim); margin-top: 0.4rem;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; text-align: center;
+    opacity: 0; animation: fadeUp 0.9s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto 0.8rem;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+  .scroll-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION BASE ───────────────────────────────── */
+  section { padding: 120px 8vw; }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: ''; flex: 0 0 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── REVEAL ANIMATIONS ──────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.45s; }
+
+  /* ─── ACHIEVEMENTS / PARALLAX NUMBERS ───────────── */
+  #achievements {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--black) 0%, #06030e 50%, var(--black) 100%);
+  }
+  .achieve-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 5rem;
+  }
+  .achieve-card {
+    position: relative; padding: 3.5rem 2.5rem;
+    border: 1px solid var(--border);
+    background: rgba(10,9,14,0.8);
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .achieve-card::before {
+    content: ''; position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .achieve-card:hover { border-color: rgba(201,151,58,0.4); transform: translateY(-4px); }
+  .achieve-card:hover::before { opacity: 1; }
+
+  .achieve-icon {
+    width: 44px; height: 44px; margin-bottom: 2rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .achieve-icon svg { width: 100%; height: 100%; }
+
+  .achieve-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 4.5vw, 5.5rem); font-weight: 600;
+    line-height: 1; display: block; margin-bottom: 0.8rem;
+  }
+  .achieve-desc {
+    font-size: 0.78rem; letter-spacing: 0.06em;
+    color: var(--white-dim); line-height: 1.7;
+  }
+  .achieve-source {
+    margin-top: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(201,151,58,0.5);
+  }
+
+  /* ─── EXPERIENCE – APPLE STICKY SCROLL ──────────── */
+  #experience {
+    padding-top: 120px; padding-bottom: 0;
+    position: relative;
+  }
+
+  .exp-header { margin-bottom: 80px; }
+
+  .exp-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    position: relative;
+  }
+
+  .exp-sticky {
+    position: sticky; top: 72px;
+    height: calc(100vh - 72px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-right: 6vw; padding-bottom: 80px;
+  }
+
+  .exp-visual {
+    position: relative; width: 100%; height: 420px;
+    border-radius: 4px; overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .exp-visual-bg {
+    position: absolute; inset: 0;
+    transition: opacity 0.6s;
+  }
+
+  /* Warehouse SVG visuals */
+  .visual-warehouse {
+    background: linear-gradient(135deg, #0a0814 0%, #0f0a1e 50%, #060412 100%);
+  }
+  .visual-bank {
+    background: linear-gradient(135deg, #080a06 0%, #0c1008 50%, #060804 100%);
+  }
+  .visual-saas {
+    background: linear-gradient(135deg, #06080f 0%, #080c18 50%, #050710 100%);
+  }
+  .visual-ops {
+    background: linear-gradient(135deg, #0d0808 0%, #120808 50%, #080404 100%);
+  }
+
+  .exp-active-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--violet2); margin-bottom: 0.8rem;
+  }
+  .exp-active-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 2.8vw, 3rem); font-weight: 500;
+    line-height: 1.15; margin-bottom: 0.5rem;
+  }
+  .exp-active-co {
+    font-size: 0.8rem; color: var(--gold); letter-spacing: 0.08em;
+  }
+
+  .exp-scroll-list { padding-bottom: 80px; }
+
+  .exp-item {
+    padding: 3rem 0 3rem 3.5rem;
+    border-left: 1px solid rgba(201,151,58,0.1);
+    position: relative;
+    transition: border-color 0.4s;
+  }
+  .exp-item.active { border-left-color: var(--gold); }
+
+  .exp-item::before {
+    content: ''; position: absolute;
+    left: -4px; top: 3.2rem;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(201,151,58,0.2);
+    border: 1px solid rgba(201,151,58,0.3);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .exp-item.active::before {
+    background: var(--gold);
+    border-color: var(--gold2);
+    box-shadow: 0 0 16px var(--gold);
+  }
+
+  .exp-period {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--white-dim); margin-bottom: 0.6rem;
+  }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .exp-company {
+    font-size: 0.75rem; color: var(--gold);
+    letter-spacing: 0.08em; margin-bottom: 1.2rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.78rem; color: var(--white-dim);
+    line-height: 1.8; padding-left: 1.2rem; position: relative;
+    margin-bottom: 0.5rem;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--violet2); font-size: 0.7rem;
+  }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+  .exp-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--violet2);
+    border-radius: 2px;
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────── */
+  #skills {
+    background: var(--black2);
+    position: relative; overflow: hidden;
+  }
+  #skills .skills-bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.04; filter: saturate(0.2);
+    pointer-events: none;
+  }
+  #skills::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 5rem;
+    margin-top: 5rem;
+  }
+  .skill-group-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2.5rem;
+  }
+
+  .skill-bar-wrap { margin-bottom: 1.8rem; }
+  .skill-bar-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+  .skill-bar-name {
+    font-size: 0.8rem; letter-spacing: 0.05em; color: var(--white);
+  }
+  .skill-bar-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--gold);
+  }
+  .skill-bar-track {
+    height: 2px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--violet), var(--gold));
+    border-radius: 2px;
+    transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tool-chip {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    background: rgba(201,151,58,0.06);
+    border: 1px solid var(--border);
+    color: var(--white-dim);
+    border-radius: 2px;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .tool-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold2);
+    background: rgba(201,151,58,0.1);
+  }
+
+  /* ─── TIMELINE BAR ───────────────────────────────── */
+  #timeline {
+    position: relative; overflow: hidden;
+    padding: 120px 8vw;
+  }
+  .timeline-line {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent);
+    transform: translateX(-50%);
+  }
+  .tl-items { position: relative; }
+  .tl-item {
+    display: grid; grid-template-columns: 1fr 80px 1fr;
+    gap: 0; margin-bottom: 5rem;
+    align-items: start;
+  }
+  .tl-left { text-align: right; padding-right: 3rem; }
+  .tl-right { padding-left: 3rem; }
+  .tl-center {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+  }
+  .tl-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--black);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 20px rgba(201,151,58,0.4);
+    flex-shrink: 0; margin-top: 4px;
+    transition: box-shadow 0.4s;
+  }
+  .tl-dot.violet {
+    border-color: var(--violet2);
+    box-shadow: 0 0 20px rgba(168,85,247,0.4);
+  }
+  .tl-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; color: var(--gold);
+    margin-top: 0.5rem; white-space: nowrap;
+    text-align: center;
+  }
+  .tl-year.violet-yr { color: var(--violet2); }
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .tl-org {
+    font-size: 0.72rem; color: var(--gold);
+    letter-spacing: 0.08em; margin-bottom: 0.8rem;
+  }
+  .tl-desc { font-size: 0.78rem; color: var(--white-dim); line-height: 1.8; }
+
+  /* ─── EDUCATION & CERTS ──────────────────────────── */
+  #education {
+    padding: 100px 8vw;
+    background: linear-gradient(180deg, #07050f 0%, var(--black) 100%);
+  }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; }
+  .edu-card {
+    padding: 2.5rem; border: 1px solid var(--border);
+    background: rgba(10,9,14,0.7);
+    position: relative; overflow: hidden;
+  }
+  .edu-card::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; bottom: 0;
+    background: linear-gradient(180deg, var(--violet), var(--gold));
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; margin-bottom: 0.4rem;
+  }
+  .edu-inst { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .edu-year {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  .edu-note { font-size: 0.75rem; color: var(--white-dim); line-height: 1.7; margin-top: 0.8rem; }
+
+  /* ─── CONTACT ────────────────────────────────────── */
+  #contact {
+    padding: 140px 8vw;
+    text-align: center;
+    position: relative; overflow: hidden;
+    background: var(--black2);
+  }
+  #contact::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--violet2), var(--gold), var(--violet2), transparent);
+  }
+  .contact-bg-text {
+    position: absolute; bottom: -4rem; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18vw; font-weight: 700;
+    color: rgba(201,151,58,0.02);
+    white-space: nowrap; pointer-events: none;
+    letter-spacing: -0.03em;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 7rem); font-weight: 300;
+    line-height: 1; margin-bottom: 2rem;
+  }
+  .contact-sub {
+    font-size: 0.85rem; color: var(--white-dim);
+    max-width: 480px; margin: 0 auto 4rem;
+    line-height: 1.9; letter-spacing: 0.04em;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.5rem; border: 1px solid;
+    transition: all 0.3s;
+  }
+  .contact-btn.primary {
+    background: linear-gradient(135deg, var(--gold3), var(--gold));
+    color: var(--black); border-color: transparent; font-weight: 700;
+  }
+  .contact-btn.secondary {
+    background: transparent; color: var(--gold); border-color: var(--border);
+  }
+  .contact-btn:hover { transform: translateY(-3px); }
+  .contact-btn.primary:hover { box-shadow: 0 12px 40px rgba(201,151,58,0.3); }
+  .contact-btn.secondary:hover { border-color: var(--gold); background: rgba(201,151,58,0.06); }
+
+  .contact-details {
+    margin-top: 5rem; display: flex; justify-content: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .cd-item {
+    text-align: center;
+  }
+  .cd-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--white-dim); margin-bottom: 0.5rem;
+  }
+  .cd-val {
+    font-size: 0.85rem; color: var(--gold2);
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    padding: 2.5rem 8vw;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,232,0.25);
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; font-style: italic;
+    color: rgba(245,240,232,0.25);
+  }
+
+  /* ─── PARALLAX VISUALS (SVG scenes) ─────────────── */
+  .svg-scene { width: 100%; height: 100%; }
+
+  /* ─── SCROLL PROGRESS BAR ───────────────────────── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--gold));
+    z-index: 9999; width: 0;
+    transition: width 0.1s linear;
+  }
+
+  /* mobile */
+  @media (max-width: 768px) {
+    nav { padding: 0 5vw; }
+    .nav-links { display: none; }
+    section { padding: 80px 5vw; }
+    .achieve-grid { grid-template-columns: 1fr; }
+    .exp-container { grid-template-columns: 1fr; }
+    .exp-sticky { position: relative; height: auto; padding: 0 0 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; }
+    .tl-left, .tl-right { text-align: left; padding: 0; }
+    .tl-center { display: none; }
+    .timeline-line { display: none; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .hero-kpis { flex-wrap: wrap; gap: 2rem; }
+    .contact-details { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo gold-text">MK</div>
+  <ul class="nav-links">
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:mrmaheshk@zohomail.in" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1600&q=80"
+      alt="" id="hero-bg-img"
+      style="width:100%;height:120%;object-fit:cover;opacity:0.08;filter:saturate(0.3);transform:translateY(0);transition:transform 0.1s linear;">
+  </div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Supply Chain · Inventory · Operations</p>
+    <h1 class="hero-name">
+      <span class="gold-text">Maheshwaran</span>
+    </h1>
+    <p class="hero-tagline">
+      Six years of turning warehouse chaos into precision—cutting delivery failures, eliminating audit gaps, and rebuilding operations from the ground up. Based in Chennai, available for e-commerce and logistics roles across OMR & beyond.
+    </p>
+    <div class="hero-kpis">
+      <div class="kpi-item">
+        <span class="kpi-num gold-text" data-count="96">0</span>
+        <span class="kpi-label">On-Time Delivery %</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-num violet-text" data-count="40">0</span>
+        <span class="kpi-label">Variance Reduction %</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-num gold-text" data-count="6">0</span>
+        <span class="kpi-label">Years of Operations</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-num violet-text" data-count="200">0</span>
+        <span class="kpi-label">B2B Clients Managed</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ACHIEVEMENTS ══════════════════════════ -->
+<section id="achievements">
+  <p class="section-label reveal">Career Impact</p>
+  <h2 class="section-title reveal reveal-delay-1">
+    Seven Years.<br>
+    <em class="gold-text">Measurable Results.</em>
+  </h2>
+
+  <div class="achieve-grid">
+    <!-- Card 1 -->
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="36" height="28" rx="2" stroke="#c9973a" stroke-width="1.2"/>
+          <path d="M4 14h36M16 14v22M28 14v22" stroke="#c9973a" stroke-width="1"/>
+          <path d="M10 22h3M10 28h3M10 34h3" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="achieve-number gold-text" data-target="96">96%</span>
+      <p class="achieve-desc">On-time delivery rate achieved within six weeks of joining warehouse operations — up from 84%, through a complete redesign of the daily delivery schedule and route sequencing.</p>
+      <p class="achieve-source">VHL Co Ltd · Mauritius · 2025–2026</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="achieve-card reveal reveal-delay-1">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="14" stroke="#7c3aed" stroke-width="1.2"/>
+          <path d="M22 10v12l8 5" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8 22h4M32 22h4M22 8v4" stroke="#7c3aed" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="achieve-number violet-text" data-target="40">40%</span>
+      <p class="achieve-desc">Stock variance reduction achieved by establishing a structured discrepancy log system — zero unresolved variances reported across two consecutive monthly audit cycles.</p>
+      <p class="achieve-source">VHL Co Ltd · Inventory Ops · 2025–2026</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="achieve-card reveal reveal-delay-2">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 36L16 24l8 6 8-12 4 6" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="24" r="2" fill="#7c3aed"/>
+          <circle cx="24" cy="30" r="2" fill="#c9973a"/>
+          <circle cx="32" cy="18" r="2" fill="#7c3aed"/>
+        </svg>
+      </div>
+      <span class="achieve-number gold-text" data-target="18">18%</span>
+      <p class="achieve-desc">Cross-sell performance improvement tracked across Q1–Q2 2025 via real-time operational dashboards built in Excel for a 12-person banking operations team.</p>
+      <p class="achieve-source">Axis Bank Ltd · Chennai · 2025</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="achieve-card reveal reveal-delay-1">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="6" height="16" rx="1" fill="rgba(124,58,237,0.2)" stroke="#7c3aed" stroke-width="1"/>
+          <rect x="19" y="14" width="6" height="22" rx="1" fill="rgba(201,151,58,0.2)" stroke="#c9973a" stroke-width="1"/>
+          <rect x="30" y="8" width="6" height="28" rx="1" fill="rgba(124,58,237,0.2)" stroke="#7c3aed" stroke-width="1"/>
+        </svg>
+      </div>
+      <span class="achieve-number violet-text" data-target="35">35%</span>
+      <p class="achieve-desc">Client Time-to-Value reduction for 200+ B2B clients — from contract signature to first active workflow — achieved through streamlined onboarding SOPs at SQFT Knowledge Services.</p>
+      <p class="achieve-source">SQFT Knowledge Services · 2023–2024</p>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="achieve-card reveal reveal-delay-2">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 6L26 16h10l-8 6 3 10-9-7-9 7 3-10-8-6h10z" stroke="#c9973a" stroke-width="1.2" fill="rgba(201,151,58,0.08)"/>
+        </svg>
+      </div>
+      <span class="achieve-number gold-text" data-target="95">95%</span>
+      <p class="achieve-desc">SLA compliance and First-Contact Resolution maintained consistently across multiple roles — over 3,200 tracked interactions at Axis Bank and sustained at 90%+ across all prior positions.</p>
+      <p class="achieve-source">Axis Bank · SQFT · Altruist · 2019–2026</p>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="achieve-card reveal reveal-delay-3">
+      <div class="achieve-icon">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="16" width="32" height="22" rx="2" stroke="#7c3aed" stroke-width="1.2"/>
+          <path d="M14 16V12a8 8 0 0116 0v4" stroke="#c9973a" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="22" cy="26" r="3" stroke="#c9973a" stroke-width="1.2"/>
+          <path d="M22 29v4" stroke="#c9973a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="achieve-number violet-text" data-target="20">20%</span>
+      <p class="achieve-desc">Inbound support volume reduced by building a self-service knowledge base (Confluence + HelpDocs) tracked via Zendesk, saving hundreds of hours of repeat resolution time across 200+ clients.</p>
+      <p class="achieve-source">SQFT Knowledge Services · 2023–2024</p>
+    </div>
+  </div>
+
+<!-- ═══════════════════════════ PHOTO STRIP ════════════════════════ -->
+<section id="photo-strip" style="padding:0;overflow:hidden;background:var(--black);">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+    <div style="height:280px;overflow:hidden;position:relative;">
+      <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80"
+        alt="Warehouse Operations" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.6) brightness(0.7);transition:transform 0.6s,filter 0.6s;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='saturate(0.9) brightness(0.85)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='saturate(0.6) brightness(0.7)'">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(transparent,rgba(3,3,4,0.9));">
+        <p style="font-family:Rajdhani,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);">Warehouse Ops</p>
+      </div>
+    </div>
+    <div style="height:280px;overflow:hidden;position:relative;">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"
+        alt="Inventory Management" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.6) brightness(0.7);transition:transform 0.6s,filter 0.6s;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='saturate(0.9) brightness(0.85)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='saturate(0.6) brightness(0.7)'">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(transparent,rgba(3,3,4,0.9));">
+        <p style="font-family:Rajdhani,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);">Inventory Control</p>
+      </div>
+    </div>
+    <div style="height:280px;overflow:hidden;position:relative;">
+      <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600&q=80"
+        alt="E-Commerce Fulfilment" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.6) brightness(0.7);transition:transform 0.6s,filter 0.6s;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='saturate(0.9) brightness(0.85)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='saturate(0.6) brightness(0.7)'">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(transparent,rgba(3,3,4,0.9));">
+        <p style="font-family:Rajdhani,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);">E-Commerce Fulfilment</p>
+      </div>
+    </div>
+    <div style="height:280px;overflow:hidden;position:relative;">
+      <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=600&q=80"
+        alt="Supply Chain Logistics" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.6) brightness(0.7);transition:transform 0.6s,filter 0.6s;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='saturate(0.9) brightness(0.85)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='saturate(0.6) brightness(0.7)'">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(transparent,rgba(3,3,4,0.9));">
+        <p style="font-family:Rajdhani,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);">Logistics & Distribution</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EXPERIENCE ════════════════════════════ -->
+<section id="experience">
+  <div class="exp-header">
+    <p class="section-label reveal">Work History</p>
+    <h2 class="section-title reveal reveal-delay-1">
+      Where I've <em class="gold-text">Delivered.</em>
+    </h2>
+  </div>
+
+  <div class="exp-container">
+    <!-- Sticky left panel -->
+    <div class="exp-sticky">
+      <div class="exp-visual">
+        <div class="exp-visual-bg visual-warehouse" id="vis-warehouse">
+          <img id="exp-img" src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80" alt="Warehouse Operations" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:opacity 0.6s,transform 0.6s;transform:scale(1.02);">
+        <!-- Warehouse SVG fallback hidden -->
+        <svg style="display:none" class="svg-scene" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floor -->
+            <rect x="0" y="280" width="480" height="80" fill="#080612"/>
+            <!-- Back wall -->
+            <rect x="0" y="60" width="480" height="220" fill="#0c0919"/>
+            <!-- Ceiling beams -->
+            <rect x="0" y="55" width="480" height="8" fill="#16103a" rx="1"/>
+            <rect x="60" y="55" width="4" height="225" fill="#13103a" opacity="0.6"/>
+            <rect x="180" y="55" width="4" height="225" fill="#13103a" opacity="0.6"/>
+            <rect x="300" y="55" width="4" height="225" fill="#13103a" opacity="0.6"/>
+            <rect x="420" y="55" width="4" height="225" fill="#13103a" opacity="0.6"/>
+            <!-- Shelves left -->
+            <g opacity="0.85">
+              <rect x="20" y="80" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="20" y="120" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="20" y="160" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="20" y="200" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="20" y="78" width="4" height="130" fill="#8a6420"/>
+              <rect x="118" y="78" width="4" height="130" fill="#8a6420"/>
+              <!-- Boxes on shelves -->
+              <rect x="25" y="88" width="20" height="28" fill="#7c3aed" opacity="0.6" rx="1"/>
+              <rect x="48" y="92" width="16" height="24" fill="#c9973a" opacity="0.5" rx="1"/>
+              <rect x="67" y="86" width="24" height="30" fill="#5b21b6" opacity="0.5" rx="1"/>
+              <rect x="94" y="90" width="18" height="26" fill="#c9973a" opacity="0.4" rx="1"/>
+              <rect x="25" y="128" width="22" height="28" fill="#c9973a" opacity="0.4" rx="1"/>
+              <rect x="50" y="125" width="18" height="31" fill="#7c3aed" opacity="0.5" rx="1"/>
+              <rect x="72" y="130" width="14" height="26" fill="#c9973a" opacity="0.3" rx="1"/>
+              <rect x="89" y="127" width="24" height="29" fill="#5b21b6" opacity="0.4" rx="1"/>
+            </g>
+            <!-- Shelves center -->
+            <g opacity="0.85">
+              <rect x="190" y="80" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="190" y="120" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="190" y="160" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="190" y="200" width="100" height="6" fill="#c9973a" opacity="0.4"/>
+              <rect x="190" y="78" width="4" height="130" fill="#8a6420"/>
+              <rect x="288" y="78" width="4" height="130" fill="#8a6420"/>
+              <rect x="195" y="88" width="18" height="28" fill="#5b21b6" opacity="0.5" rx="1"/>
+              <rect x="216" y="85" width="22" height="31" fill="#c9973a" opacity="0.45" rx="1"/>
+              <rect x="241" y="90" width="16" height="26" fill="#7c3aed" opacity="0.6" rx="1"/>
+              <rect x="260" y="87" width="20" height="29" fill="#c9973a" opacity="0.4" rx="1"/>
+            </g>
+            <!-- Forklift silhouette -->
+            <g transform="translate(340,190)" opacity="0.7">
+              <rect x="0" y="20" width="50" height="30" rx="3" fill="#1a1230"/>
+              <rect x="50" y="28" width="8" height="14" fill="#1a1230"/>
+              <rect x="55" y="10" width="3" height="40" fill="#c9973a" opacity="0.6"/>
+              <rect x="55" y="48" width="20" height="3" fill="#c9973a" opacity="0.6"/>
+              <circle cx="10" cy="52" r="8" fill="#0c0919" stroke="#7c3aed" stroke-width="2"/>
+              <circle cx="38" cy="52" r="8" fill="#0c0919" stroke="#7c3aed" stroke-width="2"/>
+            </g>
+            <!-- Floor lines (perspective) -->
+            <line x1="0" y1="280" x2="240" y2="260" stroke="#1a1040" stroke-width="1"/>
+            <line x1="480" y1="280" x2="240" y2="260" stroke="#1a1040" stroke-width="1"/>
+            <!-- Light rays from ceiling -->
+            <defs>
+              <linearGradient id="rayGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c9973a" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#c9973a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="rayViolet" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="120,63 80,280 160,280" fill="url(#rayGold)"/>
+            <polygon points="240,63 200,280 280,280" fill="url(#rayViolet)"/>
+            <polygon points="360,63 320,280 400,280" fill="url(#rayGold)"/>
+            <!-- Gold accent line top -->
+            <rect x="0" y="55" width="480" height="2" fill="url(#rayGold)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="exp-active-label" id="exp-active-label">Current Role</div>
+      <div class="exp-active-role" id="exp-active-role">Warehouse / Inventory Operations</div>
+      <div class="exp-active-co" id="exp-active-co">VHL Co Ltd · Mauritius · Dec 2025 – Apr 2026</div>
+    </div>
+
+    <!-- Scrollable right panel -->
+    <div class="exp-scroll-list">
+
+      <div class="exp-item active" data-role="Warehouse / Inventory Operations" data-co="VHL Co Ltd · Mauritius · Dec 2025 – Apr 2026">
+        <p class="exp-period">Dec 2025 – Apr 2026</p>
+        <h3 class="exp-role">Warehouse / Inventory Operations</h3>
+        <p class="exp-company">VHL Co Ltd · Petite Rivière, Mauritius</p>
+        <ul class="exp-bullets">
+          <li>Maintained real-time stock records across all product categories in Odoo — zero variance across two consecutive monthly audits</li>
+          <li>Redesigned daily delivery schedule format, cutting route planning time by ~20 min/day and lifting OTD from 84% → 96% in six weeks</li>
+          <li>Built structured discrepancy log that reduced unresolved variances by 40% vs prior period</li>
+          <li>Maintained zero warehouse health & safety incidents since joining</li>
+          <li>Produced weekly operational reports used by the accounting team for reconciliation</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Odoo ERP</span>
+          <span class="exp-tag">Stock Auditing</span>
+          <span class="exp-tag">Route Planning</span>
+          <span class="exp-tag">KPI Tracking</span>
+          <span class="exp-tag">SOPs</span>
+        </div>
+      </div>
+
+      <div class="exp-item" data-role="Assistant Manager – Operations & Customer Service" data-co="Axis Bank Limited · Chennai · Jan 2025 – Jul 2025">
+        <p class="exp-period">Jan 2025 – Jul 2025</p>
+        <h3 class="exp-role">Assistant Manager – Operations & Customer Service</h3>
+        <p class="exp-company">Axis Bank Limited · Chennai, India (Contract)</p>
+        <ul class="exp-bullets">
+          <li>Built and maintained real-time Excel dashboards for a 12-person team tracking 8 KPIs daily</li>
+          <li>Contributed to an 18% improvement in cross-sell metrics over Q1–Q2 2025 vs Q4 2024 baseline</li>
+          <li>Team achieved 95% FCR and 22% reduction in repeat service requests over the contract period</li>
+          <li>Identified and resolved 3 recurring process bottlenecks, cutting average resolution time by 15%</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Excel Dashboards</span>
+          <span class="exp-tag">SLA Management</span>
+          <span class="exp-tag">FCR</span>
+          <span class="exp-tag">Team Leadership</span>
+        </div>
+      </div>
+
+      <div class="exp-item" data-role="Senior Operations & Client Success Specialist" data-co="SQFT Knowledge Services · Chennai · Mar 2023 – Dec 2024">
+        <p class="exp-period">Mar 2023 – Dec 2024</p>
+        <h3 class="exp-role">Senior Operations & Client Success Specialist</h3>
+        <p class="exp-company">SQFT Knowledge Services · Chennai, India</p>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end onboarding for 200+ B2B clients — reduced Time-to-Value by 35% over 12 months</li>
+          <li>Improved operational client retention by 14% through a proactive Excel risk-flag tracker</li>
+          <li>Maintained 92%+ CSAT and 95% SLA compliance managing Tier-2 escalations across full client base</li>
+          <li>Reduced inbound support volume by 20% via a Confluence + HelpDocs self-service knowledge base</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Zendesk</span>
+          <span class="exp-tag">Confluence</span>
+          <span class="exp-tag">Gainsight</span>
+          <span class="exp-tag">B2B Onboarding</span>
+          <span class="exp-tag">CSAT</span>
+        </div>
+      </div>
+
+      <div class="exp-item" data-role="Operations & Process Improvement Specialist" data-co="Sutherland Global Services · Chennai · Apr 2022 – Feb 2023">
+        <p class="exp-period">Apr 2022 – Feb 2023</p>
+        <h3 class="exp-role">Operations & Process Improvement Specialist</h3>
+        <p class="exp-company">Sutherland Global Services · Chennai, India</p>
+        <ul class="exp-bullets">
+          <li>Managed 60+ daily multi-channel inquiries with 90%+ CSAT across ~1,100 interactions/month</li>
+          <li>Reduced Average Handling Time by 12% by redesigning the internal query-routing guide</li>
+          <li>Authored FCR playbook adopted by full 15-person team, cutting 7-day repeat-contact rate by 18%</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Process Design</span>
+          <span class="exp-tag">AHT Reduction</span>
+          <span class="exp-tag">Playbooks</span>
+          <span class="exp-tag">Multi-channel Ops</span>
+        </div>
+      </div>
+
+      <div class="exp-item" data-role="Escalation & Operations Coordinator" data-co="Altruist Technologies · Chennai · Apr 2019 – Mar 2022">
+        <p class="exp-period">Apr 2019 – Mar 2022</p>
+        <h3 class="exp-role">Escalation & Operations Coordinator</h3>
+        <p class="exp-company">Altruist Technologies · Chennai, India</p>
+        <ul class="exp-bullets">
+          <li>Handled 100+ daily escalations across voice & digital channels with 95% SLA adherence over 3 years</li>
+          <li>Collaborated with IT to resolve 6 systemic bottlenecks, reducing backlog by 30% over Q3 2021</li>
+          <li>Developed escalation playbooks and SOPs still in active use post-departure</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Escalation Mgmt</span>
+          <span class="exp-tag">SLA Adherence</span>
+          <span class="exp-tag">SOPs</span>
+          <span class="exp-tag">CRM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SKILLS ════════════════════════════ -->
+<section id="skills">
+  <img class="skills-bg-img" src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=1600&q=80" alt="">
+  <p class="section-label reveal" style="position:relative;z-index:1;">Capabilities</p>
+  <h2 class="section-title reveal reveal-delay-1">
+    Tools of the <em class="violet-text">Trade.</em>
+  </h2>
+
+  <div class="skills-grid" style="position:relative;z-index:1;">
+    <div class="reveal reveal-delay-1">
+      <p class="skill-group-title">Core Competencies</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">Inventory & Stock Control</span><span class="skill-bar-pct gold-text">95%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">Warehouse Operations</span><span class="skill-bar-pct gold-text">90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">SLA & Process Compliance</span><span class="skill-bar-pct gold-text">95%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">Advanced Excel & Dashboards</span><span class="skill-bar-pct gold-text">85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">Client Onboarding & Success</span><span class="skill-bar-pct gold-text">88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-top"><span class="skill-bar-name">Demand Planning & Forecasting</span><span class="skill-bar-pct gold-text">75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <p class="skill-group-title">Tools & Platforms</p>
+      <div class="tools-wrap">
+        <span class="tool-chip">Odoo ERP</span>
+        <span class="tool-chip">Zoho Inventory</span>
+        <span class="tool-chip">Zoho Desk</span>
+        <span class="tool-chip">Microsoft Excel</span>
+        <span class="tool-chip">Pivot Tables</span>
+        <span class="tool-chip">VLOOKUP / Macros</span>
+        <span class="tool-chip">Zendesk</span>
+        <span class="tool-chip">Freshdesk</span>
+        <span class="tool-chip">Gainsight</span>
+        <span class="tool-chip">Totango</span>
+        <span class="tool-chip">Sprinklr</span>
+        <span class="tool-chip">Confluence</span>
+        <span class="tool-chip">HelpDocs</span>
+        <span class="tool-chip">WMS Concepts</span>
+        <span class="tool-chip">OMS Concepts</span>
+        <span class="tool-chip">TMS Concepts</span>
+        <span class="tool-chip">Route Planning</span>
+        <span class="tool-chip">Last-Mile Ops</span>
+        <span class="tool-chip">Stock Auditing</span>
+        <span class="tool-chip">Cycle Counting</span>
+        <span class="tool-chip">SOP Design</span>
+        <span class="tool-chip">KPI Dashboards</span>
+      </div>
+
+      <p class="skill-group-title" style="margin-top:3rem">Languages</p>
+      <div class="tools-wrap">
+        <span class="tool-chip">English — Professional</span>
+        <span class="tool-chip">Tamil — Native</span>
+        <span class="tool-chip">Creole — Basic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TIMELINE ═════════════════════════════ -->
+<section id="timeline">
+  <div class="timeline-line"></div>
+  <p class="section-label reveal" style="text-align:center;justify-content:center">The Journey</p>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;margin-bottom:5rem">
+    Seven Years, <em class="gold-text">One Direction.</em>
+  </h2>
+
+  <div class="tl-items">
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <p class="tl-title">Escalation & Operations Coordinator</p>
+        <p class="tl-org">Altruist Technologies</p>
+        <p class="tl-desc">Laid the foundation: 100+ daily escalations, 95% SLA over 3 years. Built SOPs still in use today.</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot violet"></div><p class="tl-year violet-yr">2019–22</p></div>
+      <div class="tl-right"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-center"><div class="tl-dot"></div><p class="tl-year">2022–23</p></div>
+      <div class="tl-right">
+        <p class="tl-title">Process Improvement Specialist</p>
+        <p class="tl-org">Sutherland Global Services</p>
+        <p class="tl-desc">Cut AHT by 12%. Authored the FCR playbook. Reduced repeat contacts by 18%.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <p class="tl-title">Senior Operations & Client Success</p>
+        <p class="tl-org">SQFT Knowledge Services</p>
+        <p class="tl-desc">200+ B2B clients. 35% TTV reduction. 14% retention lift. 20% ticket volume drop.</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot violet"></div><p class="tl-year violet-yr">2023–24</p></div>
+      <div class="tl-right"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-center"><div class="tl-dot"></div><p class="tl-year">2025</p></div>
+      <div class="tl-right">
+        <p class="tl-title">Assistant Manager – Operations</p>
+        <p class="tl-org">Axis Bank Limited</p>
+        <p class="tl-desc">Led 12-person banking ops team. 18% cross-sell uplift. 8-KPI live dashboards. 95% FCR.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <p class="tl-title">Warehouse & Inventory Operations</p>
+        <p class="tl-org">VHL Co Ltd · Mauritius</p>
+        <p class="tl-desc">84% → 96% OTD in 6 weeks. Zero audit discrepancies. 40% variance reduction. Odoo ERP.</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot violet"></div><p class="tl-year violet-yr">2025–26</p></div>
+      <div class="tl-right"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-center">
+        <div class="tl-dot" style="border-color:var(--gold2);box-shadow:0 0 30px var(--gold),0 0 60px rgba(201,151,58,0.2);background:rgba(201,151,58,0.2);"></div>
+        <p class="tl-year">Next</p>
+      </div>
+      <div class="tl-right">
+        <p class="tl-title" style="font-style:italic">E-Commerce Supply Chain Role</p>
+        <p class="tl-org" style="color:var(--violet2)">Chennai · OMR / Sholinganallur</p>
+        <p class="tl-desc">Targeting BigBasket · Amazon · Flipkart · Blinkit · Zepto · Delhivery — ready to drive operational excellence at scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ EDUCATION ══════════════════════════════ -->
+<section id="education">
+  <p class="section-label reveal">Education & Development</p>
+  <h2 class="section-title reveal reveal-delay-1">
+    Always <em class="gold-text">Learning.</em>
+  </h2>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <p class="edu-degree">B.Sc. Visual Communication</p>
+      <p class="edu-inst">University of Goa · 2018–2021</p>
+      <p class="edu-year">Graduated 2021</p>
+      <p class="edu-note">Core skills in data visualisation, structured storytelling, and information design — applied directly to operational dashboard design and reporting frameworks.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-1">
+      <p class="edu-degree">Warehouse & Inventory Management</p>
+      <p class="edu-inst">LearnTube.ai Certification</p>
+      <p class="edu-year">Ongoing Self-Development</p>
+      <p class="edu-note">Structured eight-week self-study covering warehouse operations, WMS/OMS/TMS systems, demand planning, inventory KPIs, and last-mile delivery concepts.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-2">
+      <p class="edu-degree">Advanced Excel & Data Analytics</p>
+      <p class="edu-inst">Self-Directed · Applied in Role</p>
+      <p class="edu-year">Continuous</p>
+      <p class="edu-note">Pivot tables, VLOOKUP, macros, and KPI dashboard development — actively applied across Axis Bank and SQFT to drive measurable operational decisions.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-3">
+      <p class="edu-degree">E-Commerce Supply Chain Domain</p>
+      <p class="edu-inst">Self-Study · Free Certifications</p>
+      <p class="edu-year">2024–Present</p>
+      <p class="edu-note">Deep-dive into India's e-commerce logistics landscape — fulfilment centre operations, demand forecasting methods, cycle counting, blind stock verification, SLA benchmarks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ CONTACT ══════════════════════════════ -->
+<section id="contact">
+  <div class="contact-bg-text">MK</div>
+
+  <p class="section-label reveal" style="justify-content:center">Open to Opportunities</p>
+  <h2 class="contact-title reveal reveal-delay-1">
+    Let's <em class="gold-text">Build</em><br>Together.
+  </h2>
+  <p class="contact-sub reveal reveal-delay-2">
+    Available for Supply Chain Coordinator, Inventory Analyst, Warehouse Operations Lead, Fulfilment Operations Specialist, and Logistics Coordinator roles across Chennai & surrounding areas.
+  </p>
+
+  <div class="contact-links reveal reveal-delay-3">
+    <a href="mailto:mrmaheshk@zohomail.in" class="contact-btn primary">Send a Message</a>
+    <a href="https://mrmaheshwaran.github.io" target="_blank" class="contact-btn secondary">View Portfolio Site</a>
+    <a href="https://www.linkedin.com/in/maheshwaran-k" target="_blank" class="contact-btn secondary">LinkedIn Profile</a>
+  </div>
+
+  <div class="contact-details reveal reveal-delay-4">
+    <div class="cd-item">
+      <p class="cd-label">Phone</p>
+      <p class="cd-val">+91 6369 828 819</p>
+    </div>
+    <div class="cd-item">
+      <p class="cd-label">Email</p>
+      <p class="cd-val">mrmaheshk@zohomail.in</p>
+    </div>
+    <div class="cd-item">
+      <p class="cd-label">Location</p>
+      <p class="cd-val">OMR / Sholinganallur, Chennai</p>
+    </div>
+    <div class="cd-item">
+      <p class="cd-label">Availability</p>
+      <p class="cd-val">Immediate</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="footer-copy">© 2026 Maheshwaran K · All Rights Reserved</p>
+  <p class="footer-tagline">"Precision in every pallet. Performance in every metric."</p>
+</footer>
+
+<!-- ═════════════════════════ JAVASCRIPT ══════════════════════════════ -->
+<script>
+  /* ─── Scroll Progress Bar ────────────────────── */
+  window.addEventListener('scroll', () => {
+    const pct = (scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  /* ─── Reveal on Scroll ───────────────────────── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ─── Count-up Animation (Hero KPIs) ────────── */
+  function countUp(el, target, suffix = '') {
+    let start = 0;
+    const dur = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const kpiObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.count || '0');
+        // determine suffix
+        const txt = el.closest('.kpi-item') ? (el.textContent.includes('%') ? '%' : '') : '';
+        countUp(el, target, ['96','40'].includes(String(target)) ? '%' : (target === 6 ? '+' : '+'));
+        kpiObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.dataset.count = el.dataset.count || '0';
+    kpiObs.observe(el);
+  });
+
+  /* ─── Achieve Card Counter ───────────────────── */
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const num = e.target.querySelector('.achieve-number');
+        if (num && num.dataset.target) {
+          const target = parseInt(num.dataset.target);
+          num.textContent = '0%';
+          setTimeout(() => countUp(num, target, '%'), 80);
+          cardObs.unobserve(e.target);
+        }
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.achieve-card').forEach(el => cardObs.observe(el));
+
+  /* ─── Skill Bar Animation ────────────────────── */
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('#skills').forEach(el => skillObs.observe(el));
+
+  /* ─── Experience Sticky Scroll ───────────────── */
+  const expItems = document.querySelectorAll('.exp-item');
+  const activeRole = document.getElementById('exp-active-role');
+  const activeCo = document.getElementById('exp-active-co');
+  const activeLabel = document.getElementById('exp-active-label');
+
+  const expImages = [
+    'https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80',
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
+    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
+    'https://images.unsplash.com/photo-1664575600796-ffa828c5cb6e?w=800&q=80',
+    'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80',
+  ];
+  const expImg = document.getElementById('exp-img');
+  const expObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = Array.from(expItems).indexOf(e.target);
+        expItems.forEach(i => i.classList.remove('active'));
+        e.target.classList.add('active');
+        activeRole.textContent = e.target.dataset.role || '';
+        activeCo.textContent = e.target.dataset.co || '';
+        if (expImg && expImages[idx]) {
+          expImg.style.opacity = '0';
+          setTimeout(() => { expImg.src = expImages[idx]; expImg.style.opacity = '0.75'; }, 300);
+        }
+      }
+    });
+  }, { threshold: 0.5, rootMargin: '-20% 0px -30% 0px' });
+  expItems.forEach(el => expObs.observe(el));
+
+  /* ─── Parallax on Hero elements ─────────────── */
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    const grid = document.querySelector('.hero-grid');
+    const orb1 = document.querySelector('.orb-1');
+    const orb2 = document.querySelector('.orb-2');
+    if (grid) grid.style.transform = `translateY(${sy * 0.2}px)`;
+    if (orb1) orb1.style.transform = `translate(0, ${sy * 0.15}px)`;
+    if (orb2) orb2.style.transform = `translate(0, ${sy * -0.1}px)`;
+    const heroBgImg = document.getElementById('hero-bg-img');
+    if (heroBgImg) heroBgImg.style.transform = `translateY(${sy * 0.3}px)`;
+  });
+
+  /* ─── Nav scroll effect ──────────────────────── */
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = scrollY > 60
+      ? 'rgba(3,3,4,0.95)'
+      : 'rgba(3,3,4,0.8)';
+  });
+</script>
+
+</body>
+</html>
